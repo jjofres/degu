@@ -339,12 +339,12 @@ def extract_EvV(log_path, elastic=False, elements=None):
         # Block header: "378: calcs_EvV/Ca-Sr/s_0/sx_0/100"
         header_re = re.compile(r'^\s*\d+:\s+(\S+)')
         # Extract s_*/sx_* from the path
-        struct_re = re.compile(r'/s_(\d+)/sx_(\d+)/')
+        struct_re = re.compile(r'/s_(\d+)/sx_([A-Za-z0-9]+)/')   # sx_<digits> (SCC) or sx_sqs<N> (SQS)
     else:
         # Block header: "378: calcs_strain_elastic/Ca-Sr/s_0/sx_0/eps1/100"
         header_re = re.compile(r'^\s*\d+:\s+(\S+)')
         # Extract s_*/sx_*/eps* from the path
-        struct_re = re.compile(r'/s_(\d+)/sx_(\d+)/eps(\d+)/')
+        struct_re = re.compile(r'/s_(\d+)/sx_([A-Za-z0-9]+)/eps(\d+)/')
 
     # Generic float pattern (handles scientific notation too)
     float_pat = r'([-+]?\d+(?:\.\d*)?(?:[Ee][+-]?\d+)?)'
@@ -796,7 +796,7 @@ def copy_tree_structure_only(src, dst, max_rel_depth=3, collect_rel_depth=3):
 import re
 
 HEADER_RE = re.compile(r'^\s*\d+:\s+(.+?)\s*$')
-SSX_RE = re.compile(r'/(s_\d+)/(sx_\d+)')
+SSX_RE = re.compile(r'/(s_\d+)/(sx_[A-Za-z0-9]+)')
 
 E0_RE = re.compile(r'^\s*E0_eV:\s*([-\d\.Ee+]+)\s*$')
 TOTEN_RE = re.compile(r'^\s*TOTEN_eV:\s*([-\d\.Ee+]+)\s*$')
